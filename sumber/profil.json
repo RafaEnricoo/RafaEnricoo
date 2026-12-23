@@ -1,0 +1,23 @@
+{
+  "kalimat": ["just be safe.", "ESP32 prototypes connected to the web.", "Machine learning on real-world data."],
+  "jurusan": "Computer Engineering student",
+  "misi": [
+    ["IoT and embedded", "Robot arms, sensors and ESP32 boards you can control from a web page."],
+    ["Machine learning", "Models for medical images, text and large flight datasets."],
+    ["Web and mobile", "Booking sites with 3D views and Flutter apps linked to hardware."]
+  ],
+  "bulan": [
+    ["tiket-pesawat-domestik", "Flight booking app with a 3D cabin you can walk through to pick a seat."],
+    ["robot-arm-esp32", "Robot arm and conveyor that move boxes, controlled from a 3D web page."],
+    ["brain-tumor-mri-classification", "Sorts brain MRI scans into four classes with ConvNeXt."],
+    ["flight-delay-weather-analysis-pyspark", "How weather and schedules delayed 6.7 million US flights."],
+    ["brick-smash", "Space-themed brick breaker written in Free Pascal."],
+    ["database-perpustakaan", "Library database, from one messy table to six connected ones."]
+  ],
+  "kru": [
+    {"nama": "WishWash", "repo": ["PBL-Kelompok6-WishWash/WishWash-Mobile", "PBL-Kelompok6-WishWash/WishWash-Web", "PBL-Kelompok6-WishWash/WishWash-Backend"], "teks": "Laundry management: customer app, admin dashboard and Go API.", "alat": "Flutter, Next.js, Go", "warna": "#54c5f8"},
+    {"nama": "ADUHAI", "repo": ["Ujang-Kedu-Techcomfest/aduhai"], "teks": "Report broken public facilities and follow each repair to the end.", "alat": "Next.js, Supabase", "warna": "#3ecf8e"},
+    {"nama": "LSP Polines", "repo": ["trktic24/PBL_LSP"], "teks": "Certification system for my campus, from sign-up to certificate.", "alat": "Laravel, Tailwind CSS", "warna": "#ff4b3e"},
+    {"nama": "Microim", "repo": ["Hamim688/microim"], "teks": "Website for an IoT engineering business and its products.", "alat": "Next.js, Three.js", "warna": "#ffc928"}
+  ]
+}
