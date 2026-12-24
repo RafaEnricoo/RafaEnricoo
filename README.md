@@ -23,4 +23,4 @@
 <img src="aset/orbit.svg" width="100%" alt="My GitHub contributions over the last 26 weeks">
 
 <a href="https://www.linkedin.com/in/muhammad-rafa-enrico"><img src="aset/linkedin.svg" width="49%" alt="LinkedIn"></a>
-<a href="https://instagram.com/rafa.enrico"><img src="aset/instagram.svg" width="49%" alt="Instagram"></a>
+<a href="https://instagram.com/rapaenrixo"><img src="aset/instagram.svg" width="49%" alt="Instagram"></a>
