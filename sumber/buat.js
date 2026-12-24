@@ -148,8 +148,8 @@ ${pecah(k.teks, 48).map((t, n) => `<text class="s" x="26" y="${102 + n * 20}" fo
 }
 
 function tombol(t, i) {
-  const isi = `<path fill="${t.warna}" transform="translate(26 21)" d="${t.ikon}"/><text class="s" x="66" y="31" font-size="16" font-weight="700" fill="${W.teks}">${t.nama}</text><text class="m" x="66" y="49" font-size="12" fill="${W.redup}">${aman(t.teks)}</text><path d="M385 27l6 6-6 6" fill="none" stroke="${t.warna}" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><animateTransform attributeName="transform" type="translate" ${ulang(2.4)} values="0 0;5 0;0 0;0 0" keyTimes="0;.25;.5;1"/></path>`;
-  return bingkai(424, 66, `${t.nama}: ${t.teks}`, isi, '', tepi(424, 66, t.warna, 8, -i * 4));
+  const isi = `<path fill="${t.warna}" transform="translate(20 21)" d="${t.ikon}"/><text class="s" x="56" y="31" font-size="16" font-weight="700" fill="${W.teks}">${t.nama}</text><text class="m" x="56" y="49" font-size="10.500" fill="${W.redup}">${aman(t.teks)}</text><path d="M255 27l6 6-6 6" fill="none" stroke="${t.warna}" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><animateTransform attributeName="transform" type="translate" ${ulang(2.4)} values="0 0;5 0;0 0;0 0" keyTimes="0;.25;.5;1"/></path>`;
+  return bingkai(280, 66, `${t.nama}: ${t.teks}`, isi, '', tepi(280, 66, t.warna, 8, -i * 4));
 }
 
 function catatanOrbit(hari) {
