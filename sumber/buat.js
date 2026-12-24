@@ -19,11 +19,17 @@ function acak(bibit) { let a = bibit; return () => { a = (a * 1664525 + 10139042
 const ulang = (d, m = 0) => `dur="${d}s" begin="${f(m)}s" repeatCount="indefinite"`;
 /** Cahaya kecil yang menyusuri garis tepi kartu. */
 const tepi = (w, h, warna, lama, mulai) => [[9, 0.35], [4, 0.9]].map(([l, k]) => `<rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="9.500" fill="none" stroke="${warna}" stroke-opacity="${k}" stroke-width="1.200" pathLength="100" stroke-dasharray="${l} ${100 - l}"><animate attributeName="stroke-dashoffset" ${ulang(lama, mulai)} from="${l}" to="${l - 100}"/></rect>`).join('');
+/** Bintang redup di latar kartu; polanya tetap untuk tiap label supaya tidak berubah setiap malam. */
+function langit(w, h, label) {
+  const r = acak([...label.slice(0, 12)].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) % 99991); for (let i = 0; i < 5; i++) r();
+  return `<g fill="#c9d6e6">${Array.from({ length: Math.round((w * h) / 4200) }, (_, i) => { const k = (0.18 + r() * 0.3).toFixed(2); const isi = `cx="${f(6 + r() * (w - 12))}" cy="${f(6 + r() * (h - 12))}" r="${(0.5 + r() * 0.55).toFixed(2)}" opacity="${k}"`;
+    return i % 3 ? `<circle ${isi}/>` : `<circle ${isi}><animate attributeName="opacity" ${ulang(f(3 + r() * 4), -r() * 6)} values="${k};.85;${k}"/></circle>`; }).join('')}</g>`;
+}
 const bingkai = (w, h, label, isi, defs = '', cahaya = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${aman(label)}">
 <defs><clipPath id="p"><rect width="${w}" height="${h}" rx="10"/></clipPath>${defs}</defs>
 <style>${GAYA}</style>
 <rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="9.500" fill="${W.dasar}" stroke="${W.garis}"/><g clip-path="url(#p)">
-${isi}</g>${cahaya}</svg>
+${cahaya ? langit(w, h, label) : ''}${isi}</g>${cahaya}</svg>
 `;
 function logo(b, ukuran) {
   const { ikon, warna } = bahasa(b);
