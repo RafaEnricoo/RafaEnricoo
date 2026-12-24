@@ -3,7 +3,8 @@ const { writeFileSync, mkdirSync } = require('node:fs');
 const { join } = require('node:path');
 const BAHASA = require('./bahasa.json');
 const PROFIL = require('./profil.json');
-const { alat: ALAT, tautan: TAUTAN } = require('./alat.json');
+const { alat: KATALOG, tautan: TAUTAN } = require('./alat.json');
+const { pindai } = require('./pindai.js');
 
 const nama = process.argv[2] || 'RafaEnricoo';
 const aset = join(__dirname, '..', 'aset');
@@ -130,10 +131,10 @@ function misi() {
 }
 
 /** Alat yang dipakai di repo; bingkai tiap alat menyala bergantian. */
-function satelit() {
+function satelit(ALAT) {
   const [K, T] = [8, ALAT.length * 0.7]; const isi = kepala(32, 46, 'SATELLITES / TOOLS') + ALAT.map((a, i) => { const [x, y] = [32 + (i % K) * 101.200, 68 + Math.floor(i / K) * 98]; const w = ulang(f(T), i * 0.7 - T);
     return `<g transform="translate(${x} ${y})"><rect width="92" height="86" rx="8" fill="#0f151d" stroke="${W.garis}"/><rect width="92" height="86" rx="8" fill="${a.warna}" fill-opacity=".07" stroke="${a.warna}" stroke-width="1.200" opacity="0"><animate attributeName="opacity" ${w} values="0;1;0;0" keyTimes="0;.05;.22;1"/></rect><g transform="translate(46 34)"><g><animateTransform attributeName="transform" type="scale" ${w} values="1;1.140;1;1" keyTimes="0;.05;.22;1"/><path fill="${a.warna}" transform="translate(-13 -13) scale(1.083)" d="${a.ikon}"/></g></g><text class="s" x="46" y="70" text-anchor="middle" font-size="12.500" font-weight="600" fill="${W.teks}">${aman(a.nama)}</text></g>`; }).join('\n');
-  return bingkai(864, 280, `Tools I use: ${ALAT.map((a) => a.nama).join(', ')}`, isi, '', tepi(864, 280, W.aksen, 14, -7));
+  const T2 = 84 + Math.ceil(ALAT.length / K) * 98; return bingkai(864, T2, `Tools I use: ${ALAT.map((a) => a.nama).join(', ')}`, isi, '', tepi(864, T2, W.aksen, 14, -7));
 }
 
 /** Proyek tim di repo orang lain, dengan jumlah commit milik sendiri. */
@@ -168,7 +169,8 @@ function catatanOrbit(hari) {
   const commit = []; for (const k of PROFIL.kru) { const sha = new Set(); for (const r of k.repo) for (let h = 1, sisa = 1; sisa > 0; h++) { const j = await (await ambil(`https://api.github.com/search/commits?q=author:${nama}+repo:${r}&per_page=100&page=${h}`, token ? { Authorization: `Bearer ${token}` } : {})).json(); j.items.forEach((c) => sha.add(c.sha)); sisa = j.items.length ? j.total_count - h * 100 : 0; } commit.push(sha.size); }
   if (commit.includes(0)) throw new Error('Commit tim tidak terbaca, SVG lama dibiarkan.');
   const g = await ambil(`${u.avatar_url}&s=200`); const foto = `data:${g.headers.get('content-type')};base64,${Buffer.from(await g.arrayBuffer()).toString('base64')}`;
-  const repo = semua.filter((r) => !r.fork && r.name !== nama);
+  // Repo yang baru dibuat dan belum berisi tidak ikut dihitung.
+  const repo = semua.filter((r) => !r.fork && r.name !== nama && (r.size || new Date(r.pushed_at) - new Date(r.created_at) > 10000));
 
   // Bahasa dihitung dari bahasa utama tiap repo, bukan jumlah byte, supaya pustaka yang ikut tersimpan tidak menguasai hasil.
   const hitung = new Map(); for (const r of repo) if (r.language) hitung.set(r.language, (hitung.get(r.language) ?? 0) + 1);
@@ -184,6 +186,12 @@ function catatanOrbit(hari) {
   PROFIL.bulan.forEach(([n, teks], i) => { const r = semua.find((x) => x.name === n); if (!r) throw new Error(`Repo ${n} tidak ditemukan`); tulis(`bulan-${i + 1}.svg`, bulan(r, teks, i)); });
   PROFIL.kru.forEach((k, i) => tulis(`kru-${i + 1}.svg`, kru(k, commit[i], i))); console.log('commit tim', commit.join(' '));
   tulis('planet.svg', bahasaPlanet(planet)); tulis('orbit.svg', catatanOrbit(hari));
-  tulis('misi.svg', misi()); tulis('satelit.svg', satelit()); TAUTAN.forEach((t, i) => tulis(`${t.berkas}.svg`, tombol(t, i)));
+  tulis('misi.svg', misi()); TAUTAN.forEach((t, i) => tulis(`${t.berkas}.svg`, tombol(t, i)));
+  // Alat dicari dari isi repo sendiri dan repo tim. Kalau gagal, daftar lama dibiarkan supaya bagian lain tetap terbarui.
+  try {
+    const tim = PROFIL.kru.flatMap((k) => k.repo); const unggulan = new Set([...PROFIL.bulan.map(([n]) => `${nama}/${n}`), ...tim]);
+    const alat = await pindai([...repo.map((r) => r.full_name), ...tim], unggulan, KATALOG, 24, ambil, token ? { Authorization: `Bearer ${token}` } : {});
+    tulis('satelit.svg', satelit(alat)); console.log(alat.map((x) => x.nama).join(', '));
+  } catch (e) { console.warn(`Alat tidak diperbarui: ${e.message}`); }
   console.log(planet.map((p) => `${p.nama} ${p.jumlah}`).join(', '));
 })().catch((e) => { console.error(e.message); process.exit(1); });

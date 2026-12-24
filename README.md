@@ -18,7 +18,7 @@
 
 <img src="aset/planet.svg" width="100%" alt="How many of my repos use each language">
 
-<img src="aset/satelit.svg" width="100%" alt="Tools I use: ESP32, Arduino, Flutter, Firebase, Next.js, Laravel, Tailwind CSS, Supabase, Express, MongoDB, PostgreSQL, Three.js, PySpark, PyTorch, scikit-learn, TensorFlow">
+<img src="aset/satelit.svg" width="100%" alt="Tools found in the code of my repos and team repos">
 
 <img src="aset/orbit.svg" width="100%" alt="My GitHub contributions over the last 26 weeks">
 
