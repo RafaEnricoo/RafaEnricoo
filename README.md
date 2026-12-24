@@ -9,7 +9,7 @@
 <a href="https://github.com/RafaEnricoo/brain-tumor-mri-classification"><img src="aset/bulan-3.svg" width="49%" alt="brain-tumor-mri-classification: Sorts brain MRI scans into four classes with ConvNeXt."></a>
 <a href="https://github.com/RafaEnricoo/flight-delay-weather-analysis-pyspark"><img src="aset/bulan-4.svg" width="49%" alt="flight-delay-weather-analysis-pyspark: How weather and schedules delayed 6.7 million US flights."></a>
 <a href="https://github.com/RafaEnricoo/brick-smash"><img src="aset/bulan-5.svg" width="49%" alt="brick-smash: Space-themed brick breaker written in Free Pascal."></a>
-<a href="https://github.com/RafaEnricoo/database-perpustakaan"><img src="aset/bulan-6.svg" width="49%" alt="database-perpustakaan: Library database, from one messy table to six connected ones."></a>
+<a href="https://github.com/RafaEnricoo/Flood-Detection"><img src="aset/bulan-6.svg" width="49%" alt="Flood-Detection: A water-level alarm on ESP32 that sends live flood status to a phone."></a>
 
 <a href="https://github.com/PBL-Kelompok6-WishWash/WishWash-Mobile"><img src="aset/kru-1.svg" width="49%" alt="WishWash, team project: Laundry management: customer app, admin dashboard and Go API."></a>
 <a href="https://github.com/Ujang-Kedu-Techcomfest/aduhai"><img src="aset/kru-2.svg" width="49%" alt="ADUHAI, team project: Report broken public facilities and follow each repair to the end."></a>

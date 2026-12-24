@@ -12,7 +12,7 @@
     ["brain-tumor-mri-classification", "Sorts brain MRI scans into four classes with ConvNeXt."],
     ["flight-delay-weather-analysis-pyspark", "How weather and schedules delayed 6.7 million US flights."],
     ["brick-smash", "Space-themed brick breaker written in Free Pascal."],
-    ["database-perpustakaan", "Library database, from one messy table to six connected ones."]
+    ["Flood-Detection", "A water-level alarm on ESP32 that sends live flood status to a phone."]
   ],
   "kru": [
     {"nama": "WishWash", "repo": ["PBL-Kelompok6-WishWash/WishWash-Mobile", "PBL-Kelompok6-WishWash/WishWash-Web", "PBL-Kelompok6-WishWash/WishWash-Backend"], "teks": "Laundry management: customer app, admin dashboard and Go API.", "alat": "Flutter, Next.js, Go", "warna": "#54c5f8"},
